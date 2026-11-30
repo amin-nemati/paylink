@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "paylink";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f6f8;
+  --color-base-300: #e3e7eb;
+  --color-base-content: #172438;
+  --color-primary: #e3e7eb;
+  --color-primary-content: #172438;
+  --color-secondary: #2454b8;
+  --color-secondary-content: #ffffff;
+  --color-accent: #2454b8;
+  --color-accent-content: #ffffff;
+  --color-neutral: #475569;
+  --color-neutral-content: #ffffff;
+  --color-info: #dbeafe;
+  --color-info-content: #1e3a8a;
+  --color-success: #dcfce7;
+  --color-success-content: #14532d;
+  --color-warning: #fef3c7;
+  --color-warning-content: #78350f;
+  --color-error: #fee2e2;
+  --color-error-content: #7f1d1d;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@font-face {
+  font-family: "IRANSansX";
+  src: url("/fonts/iransansx/IRANSansXV.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Vazirmatn Variable", Tahoma, sans-serif;
+}
+
+.font-iransans {
+  font-family: "IRANSansX", var(--font-sans);
+  font-variation-settings: "DOTS" 4;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
