@@ -1,12 +1,15 @@
 "use client";
 
+import { Alert, AlertAction, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+
 export default function DashboardError({ retry }: { retry: () => void }) {
   return (
-    <div role="alert" className="alert alert-error justify-items-start">
-      <p>اطلاعات خانه بارگذاری نشد.</p>
-      <button type="button" className="btn btn-sm btn-secondary" onClick={retry}>
-        تلاش دوباره
-      </button>
-    </div>
+    <Alert role="alert" color="destructive">
+      <AlertTitle>اطلاعات خانه بارگذاری نشد.</AlertTitle>
+      <AlertAction>
+        <Button type="button" size="sm" onClick={retry}>تلاش دوباره</Button>
+      </AlertAction>
+    </Alert>
   );
 }

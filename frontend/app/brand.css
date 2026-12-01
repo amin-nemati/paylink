@@ -1,0 +1,44 @@
+/* ==================================================================== *
+ * برندِ پروژه
+ *
+ * این فایل مالِ پروژه است و دیگ هیچ‌وقت آن را بازنویسی نمی‌کند؛ تمِ دیگ در
+ * dig-theme.css است و با «dig update theme» به‌روز می‌شود.
+ *
+ * چه چیزی اینجا می‌آید:
+ *   ۱) رمپِ برند (--brand-*، لایهٔ ۲)؛ Shade ۶۰۰ همان --primary است.
+ *   ۲) لایهٔ محصول: فقط توکن‌های معنایی‌ای که با پیش‌فرضِ دیگ فرق دارند
+ *      (--background، --foreground، --radius، --font-anchor، سایه‌ها، ...).
+ *   ۳) توکن‌های تازهٔ خودِ محصول داخل @theme inline.
+ *
+ * رمپ را می‌شود دوباره از یک رنگ ساخت:  npx digdesign theme brand "#2C4C5B"
+ * ==================================================================== */
+
+
+/* dig:brand-ramp-start — ساخته‌شده از #447AEE؛ «dig theme brand» همین بلوک را بازنویسی می‌کند */
+:root {
+  --brand-50: oklch(97.5% 0.011 263.2);
+  --brand-100: oklch(94.5% 0.024 263.2);
+  --brand-200: oklch(89.9% 0.046 263.2);
+  --brand-300: oklch(83.2% 0.081 263.2);
+  --brand-400: oklch(74.1% 0.127 263.2);
+  --brand-500: oklch(66.8% 0.164 263.2);
+  --brand-600: oklch(60.4% 0.184 263.2);
+  --brand-700: oklch(53.0% 0.170 263.2);
+  --brand-800: oklch(44.8% 0.136 263.2);
+  --brand-900: oklch(39.2% 0.101 263.2);
+  --brand-950: oklch(26.0% 0.063 263.2);
+}
+.dark {
+  --primary-foreground: var(--dig-black);
+}
+/* dig:brand-ramp-end */
+
+:root {
+  --primary: #447aee;
+  --primary-foreground: #0a1324;
+  --font-anchor: "Vazirmatn Variable", Tahoma, sans-serif;
+}
+
+.font-iransans {
+  --font-anchor: "IRANSansX", "Vazirmatn Variable", Tahoma, sans-serif;
+}

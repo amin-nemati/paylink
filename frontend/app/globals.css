@@ -1,4 +1,5 @@
-@import "tailwindcss";
+@import "./dig-theme.css";
+@import "./brand.css";
 
 @plugin "daisyui" {
   themes: false;
@@ -12,8 +13,8 @@
   --color-base-200: #f4f6f8;
   --color-base-300: #e3e7eb;
   --color-base-content: #172438;
-  --color-primary: #e3e7eb;
-  --color-primary-content: #172438;
+  --color-primary: #447aee;
+  --color-primary-content: #0a1324;
   --color-secondary: #2454b8;
   --color-secondary-content: #ffffff;
   --color-accent: #2454b8;
@@ -50,11 +51,16 @@
 }
 
 .font-iransans {
-  font-family: "IRANSansX", var(--font-sans);
+  font-family: var(--font-anchor);
+  font-feature-settings: normal;
   font-variation-settings: "DOTS" 4;
 }
 
 :focus-visible {
   outline: 2px solid var(--color-secondary);
   outline-offset: 2px;
+}
+
+header.bg-primary :focus-visible {
+  outline-color: var(--color-primary-content);
 }

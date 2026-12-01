@@ -24,7 +24,7 @@ export function CopyValue({ value, label, button }: { value: string; label: stri
       <label htmlFor={id} className="mb-2 block text-sm font-semibold">{label}</label>
       <div className="flex flex-wrap items-center gap-2">
         <input id={id} ref={input} dir="ltr" readOnly value={value}
-          className="input min-w-0 flex-1 basis-44 border-neutral/65 bg-base-100 font-mono text-sm" />
+          className="input min-w-0 flex-1 basis-44 border-neutral/65 bg-base-100 text-sm" />
         <button type="button" onClick={copy} className="btn btn-secondary">
           <Copy size={16} aria-hidden="true" />{button}
         </button>

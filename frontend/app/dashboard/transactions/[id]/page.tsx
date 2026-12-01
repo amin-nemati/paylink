@@ -45,7 +45,7 @@ export default async function TransactionDetails({ params }: PageProps<"/dashboa
           )}
           <div className="min-w-0 sm:col-span-2">
             <dt className="text-neutral">شناسهٔ تلاش</dt>
-            <dd className="mt-1"><bdi dir="ltr" className="wrap-anywhere font-mono">{attempt.id}</bdi></dd>
+            <dd className="mt-1"><bdi dir="ltr" className="wrap-anywhere">{attempt.id}</bdi></dd>
           </div>
           <div className="min-w-0 sm:col-span-2">
             <dt className="text-neutral">لینک پرداخت مرتبط</dt>

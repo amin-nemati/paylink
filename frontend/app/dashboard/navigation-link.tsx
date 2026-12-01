@@ -12,7 +12,7 @@ export function NavigationLink({ href, children }: { href: string; children: Rea
     <Link
       href={href}
       aria-current={selected ? pathname === href ? "page" : "location" : undefined}
-      className={`min-h-11 gap-3 rounded-lg px-3.5 ${selected ? "bg-primary font-semibold text-primary-content" : "text-base-content"}`}
+      className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm ${selected ? "bg-primary-subtle font-semibold text-brand-800" : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"}`}
     >
       {children}
     </Link>

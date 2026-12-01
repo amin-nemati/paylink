@@ -1,35 +1,29 @@
 import Link from "next/link";
-import { House, Link2, ListChecks, Settings, UserRound, UsersRound } from "lucide-react";
+import { HomeIcon, LinkIcon, ReceiptIcon, SettingsIcon, UserIcon, UsersIcon } from "@/components/icons";
+import { AppBar, AppBarActions, AppBarLeading } from "@/components/ui/app-bar";
 import { MobileNavigation } from "./mobile-navigation";
 import { NavigationLink } from "./navigation-link";
 import { requireDashboardSeller } from "./session";
 
 const menuItems = [
-  { label: "خانه", icon: House, href: "/dashboard" },
-  { label: "لینک‌های پرداخت", icon: Link2, href: "/dashboard/payment-links" },
-  { label: "تراکنش‌ها", icon: ListChecks, href: "/dashboard/transactions" },
-  { label: "مشتریان", icon: UsersRound, href: "/dashboard/customers" },
-  { label: "تنظیمات", icon: Settings, href: "/dashboard/settings" },
-  { label: "حساب کاربری", icon: UserRound, href: "/dashboard/account" },
+  { label: "خانه", icon: HomeIcon, href: "/dashboard" },
+  { label: "لینک‌های پرداخت", icon: LinkIcon, href: "/dashboard/payment-links" },
+  { label: "تراکنش‌ها", icon: ReceiptIcon, href: "/dashboard/transactions" },
+  { label: "مشتریان", icon: UsersIcon, href: "/dashboard/customers" },
+  { label: "تنظیمات", icon: SettingsIcon, href: "/dashboard/settings" },
+  { label: "حساب کاربری", icon: UserIcon, href: "/dashboard/account" },
 ];
 
 function DashboardNavigation() {
   return (
     <nav aria-label="منوی پنل" className="px-4 py-5">
-      <ul className="menu w-full gap-1.5 p-0">
+      <ul className="grid gap-1">
         {menuItems.map(({ label, icon: Icon, href }) => (
           <li key={label}>
-            {href ? (
-              <NavigationLink href={href}>
-                <Icon size={19} aria-hidden="true" />
-                {label}
-              </NavigationLink>
-            ) : (
-              <span aria-disabled="true" className="pointer-events-none min-h-11 gap-3 rounded-lg px-3.5 text-neutral">
-                <Icon size={19} aria-hidden="true" />
-                {label}
-              </span>
-            )}
+            <NavigationLink href={href}>
+              <Icon className="size-5 shrink-0" />
+              {label}
+            </NavigationLink>
           </li>
         ))}
       </ul>
@@ -41,40 +35,37 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
   const seller = await requireDashboardSeller();
 
   return (
-    <div className="min-h-dvh bg-base-200">
+    <div className="min-h-dvh bg-muted">
       <a
         href="#dashboard-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-40 focus:rounded-lg focus:bg-base-100 focus:px-4 focus:py-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-40 focus:rounded-lg focus:bg-card focus:px-4 focus:py-2"
       >
         رفتن به محتوای اصلی
       </a>
-      <header className="navbar sticky top-0 z-20 h-16 justify-between gap-4 border-b border-base-300 bg-primary px-4 text-primary-content sm:px-7">
-        <div className="flex shrink-0 items-center gap-2.5">
+      <AppBar sticky className="h-16 gap-4 bg-primary text-primary-foreground sm:px-7">
+        <AppBarLeading className="gap-2">
           <MobileNavigation>
             <DashboardNavigation />
           </MobileNavigation>
           <Link href="/dashboard" className="flex items-center gap-2.5 rounded-lg text-lg font-extrabold">
-            <span className="grid size-9 place-items-center rounded-xl bg-secondary text-secondary-content">
-              <Link2 size={20} aria-hidden="true" />
+            <span className="grid size-9 place-items-center rounded-xl bg-primary-foreground text-primary">
+              <LinkIcon className="size-5" />
             </span>
             پی‌لینک
           </Link>
-        </div>
-        <div className="flex min-w-0 items-center gap-2.5">
+        </AppBarLeading>
+        <AppBarActions className="min-w-0 shrink gap-2.5">
           <span className="truncate text-sm font-semibold">{seller.displayName}</span>
-          <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-base-100 text-secondary">
-            <UserRound size={18} />
+          <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-card text-brand-700">
+            <UserIcon className="size-5" />
           </span>
-        </div>
-      </header>
-      <div className="drawer lg:drawer-open">
-        <input type="checkbox" className="drawer-toggle" hidden />
-        <aside className="drawer-side top-16 hidden h-[calc(100dvh-4rem)] border-e border-base-300 bg-base-100 lg:block">
-          <div className="w-56 xl:w-60">
-            <DashboardNavigation />
-          </div>
+        </AppBarActions>
+      </AppBar>
+      <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+        <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] self-start overflow-y-auto border-e border-border bg-sidebar lg:block">
+          <DashboardNavigation />
         </aside>
-        <main id="dashboard-main" className="drawer-content min-h-[calc(100dvh-4rem)]" tabIndex={-1}>
+        <main id="dashboard-main" className="min-h-[calc(100dvh-4rem)] min-w-0" tabIndex={-1}>
           <div className="mx-auto w-full max-w-7xl px-4 py-7 sm:px-7 lg:px-9 lg:py-10">
             {children}
           </div>

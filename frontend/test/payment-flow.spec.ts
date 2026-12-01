@@ -85,6 +85,10 @@ test("seller shares a one-time link and follows up on its payment", async ({ pag
         const dialog = page.getByRole("dialog", { name: "منوی پنل" });
         await expect(dialog).toBeVisible();
         await expect(dialog.getByRole("button", { name: "بستن منوی پنل" })).toBeFocused();
+        await page.keyboard.press("Shift+Tab");
+        await expect(dialog.getByRole("link", { name: "حساب کاربری" })).toBeFocused();
+        await page.keyboard.press("Tab");
+        await expect(dialog.getByRole("button", { name: "بستن منوی پنل" })).toBeFocused();
         await page.keyboard.press("Escape");
         await expect(dialog).toBeHidden();
         await expect(menu).toBeFocused();
