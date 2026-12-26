@@ -720,7 +720,7 @@ function TableSelectAllCheckbox({
               : false
         }
         disabled={!table.hasSelectableRows}
-        aria-label="انتخاب همهٔ ردیف‌ها"
+        aria-label="انتخاب همه ردیف‌ها"
         onCheckedChange={() => table.toggleAll()}
       />
       </div>

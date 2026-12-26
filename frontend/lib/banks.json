@@ -1,0 +1,385 @@
+[
+  {
+    "name": "بانک مرکزی",
+    "cardPrefixes": [
+      "636795",
+      "636797"
+    ],
+    "shebaCodes": [
+      "010"
+    ],
+    "logo": "logos/010.svg"
+  },
+  {
+    "name": "بانک صنعت و معدن",
+    "cardPrefixes": [
+      "627961"
+    ],
+    "shebaCodes": [
+      "011"
+    ],
+    "logo": "logos/011.svg"
+  },
+  {
+    "name": "بانک ملت",
+    "cardPrefixes": [
+      "610433",
+      "991975"
+    ],
+    "shebaCodes": [
+      "012"
+    ],
+    "logo": "logos/012.svg"
+  },
+  {
+    "name": "بانک رفاه کارگران",
+    "cardPrefixes": [
+      "589463"
+    ],
+    "shebaCodes": [
+      "013"
+    ],
+    "logo": "logos/013.svg"
+  },
+  {
+    "name": "بانک مسکن",
+    "cardPrefixes": [
+      "628023"
+    ],
+    "shebaCodes": [
+      "014"
+    ],
+    "logo": "logos/014.svg"
+  },
+  {
+    "name": "بانک سپه",
+    "cardPrefixes": [
+      "589210"
+    ],
+    "shebaCodes": [
+      "015"
+    ],
+    "logo": "logos/015.svg"
+  },
+  {
+    "name": "بانک کشاورزی",
+    "cardPrefixes": [
+      "603770",
+      "639217"
+    ],
+    "shebaCodes": [
+      "016"
+    ],
+    "logo": "logos/016.svg"
+  },
+  {
+    "name": "بانک ملی ایران",
+    "cardPrefixes": [
+      "603799",
+      "170019"
+    ],
+    "shebaCodes": [
+      "017"
+    ],
+    "logo": "logos/017.svg"
+  },
+  {
+    "name": "بانک تجارت",
+    "cardPrefixes": [
+      "627353",
+      "585983"
+    ],
+    "shebaCodes": [
+      "018"
+    ],
+    "logo": "logos/018.svg"
+  },
+  {
+    "name": "بانک صادرات ایران",
+    "cardPrefixes": [
+      "603769",
+      "903769"
+    ],
+    "shebaCodes": [
+      "019"
+    ],
+    "logo": "logos/019.svg"
+  },
+  {
+    "name": "بانک توسعه صادرات ایران",
+    "cardPrefixes": [
+      "627648",
+      "207177"
+    ],
+    "shebaCodes": [
+      "020"
+    ],
+    "logo": "logos/020.svg"
+  },
+  {
+    "name": "پست بانک ایران",
+    "cardPrefixes": [
+      "627760"
+    ],
+    "shebaCodes": [
+      "021"
+    ],
+    "logo": "logos/021.svg"
+  },
+  {
+    "name": "بانک توسعه تعاون",
+    "cardPrefixes": [
+      "502908"
+    ],
+    "shebaCodes": [
+      "022"
+    ],
+    "logo": "logos/022.svg"
+  },
+  {
+    "name": "موسسه اعتباری توسعه (سابق)",
+    "cardPrefixes": [
+      "628157"
+    ],
+    "shebaCodes": [
+      "051"
+    ],
+    "logo": "logos/051.svg"
+  },
+  {
+    "name": "بانک قوامین (سابق، سپه)",
+    "cardPrefixes": [
+      "639599"
+    ],
+    "shebaCodes": [
+      "052"
+    ],
+    "logo": "logos/052.svg"
+  },
+  {
+    "name": "بانک کارآفرین",
+    "cardPrefixes": [
+      "627488",
+      "502910"
+    ],
+    "shebaCodes": [
+      "053"
+    ],
+    "logo": "logos/053.svg"
+  },
+  {
+    "name": "بانک پارسیان",
+    "cardPrefixes": [
+      "622106",
+      "627884",
+      "639194"
+    ],
+    "shebaCodes": [
+      "054"
+    ],
+    "logo": "logos/054.svg"
+  },
+  {
+    "name": "بانک اقتصاد نوین",
+    "cardPrefixes": [
+      "627412"
+    ],
+    "shebaCodes": [
+      "055"
+    ],
+    "logo": "logos/055.svg"
+  },
+  {
+    "name": "بانک سامان",
+    "cardPrefixes": [
+      "621986"
+    ],
+    "shebaCodes": [
+      "056"
+    ],
+    "logo": "logos/056.svg"
+  },
+  {
+    "name": "بانک پاسارگاد",
+    "cardPrefixes": [
+      "502229",
+      "639347"
+    ],
+    "shebaCodes": [
+      "057"
+    ],
+    "logo": "logos/057.svg"
+  },
+  {
+    "name": "بانک سرمایه",
+    "cardPrefixes": [
+      "639607"
+    ],
+    "shebaCodes": [
+      "058"
+    ],
+    "logo": "logos/058.svg"
+  },
+  {
+    "name": "بانک سینا",
+    "cardPrefixes": [
+      "639346"
+    ],
+    "shebaCodes": [
+      "059"
+    ],
+    "logo": "logos/059.svg"
+  },
+  {
+    "name": "بانک قرض‌الحسنه مهر ایران",
+    "cardPrefixes": [
+      "606373"
+    ],
+    "shebaCodes": [
+      "060",
+      "090"
+    ],
+    "logo": "logos/060.svg"
+  },
+  {
+    "name": "بانک شهر",
+    "cardPrefixes": [
+      "502806",
+      "504706"
+    ],
+    "shebaCodes": [
+      "061"
+    ],
+    "logo": "logos/061.svg"
+  },
+  {
+    "name": "بانک آینده (سابق، ملی)",
+    "cardPrefixes": [
+      "636214"
+    ],
+    "shebaCodes": [
+      "062"
+    ],
+    "logo": "logos/062.svg"
+  },
+  {
+    "name": "بانک انصار (سابق، سپه)",
+    "cardPrefixes": [
+      "627381"
+    ],
+    "shebaCodes": [
+      "063"
+    ],
+    "logo": "logos/063.svg"
+  },
+  {
+    "name": "بانک گردشگری",
+    "cardPrefixes": [
+      "505416",
+      "505426"
+    ],
+    "shebaCodes": [
+      "064"
+    ],
+    "logo": "logos/064.svg"
+  },
+  {
+    "name": "بانک حکمت ایرانیان (سابق، سپه)",
+    "cardPrefixes": [
+      "636949"
+    ],
+    "shebaCodes": [
+      "065"
+    ],
+    "logo": "logos/065.svg"
+  },
+  {
+    "name": "بانک دی",
+    "cardPrefixes": [
+      "502938"
+    ],
+    "shebaCodes": [
+      "066"
+    ],
+    "logo": "logos/066.svg"
+  },
+  {
+    "name": "بانک ایران زمین",
+    "cardPrefixes": [
+      "505785"
+    ],
+    "shebaCodes": [
+      "069"
+    ],
+    "logo": "logos/069.svg"
+  },
+  {
+    "name": "بانک قرض‌الحسنه رسالت",
+    "cardPrefixes": [
+      "504172"
+    ],
+    "shebaCodes": [
+      "070"
+    ],
+    "logo": "logos/070.svg"
+  },
+  {
+    "name": "موسسه اعتباری کوثر (سابق، سپه)",
+    "cardPrefixes": [
+      "505801"
+    ],
+    "shebaCodes": [
+      "073"
+    ],
+    "logo": "logos/073.svg"
+  },
+  {
+    "name": "موسسه اعتباری ملل",
+    "cardPrefixes": [
+      "606256"
+    ],
+    "shebaCodes": [
+      "075"
+    ],
+    "logo": "logos/075.svg"
+  },
+  {
+    "name": "بانک خاورمیانه",
+    "cardPrefixes": [
+      "585947",
+      "505809"
+    ],
+    "shebaCodes": [
+      "078"
+    ],
+    "logo": "logos/078.svg"
+  },
+  {
+    "name": "بانک مهر اقتصاد (سابق، سپه)",
+    "cardPrefixes": [
+      "639370"
+    ],
+    "shebaCodes": [
+      "079"
+    ],
+    "logo": "logos/079.svg"
+  },
+  {
+    "name": "موسسه اعتباری نور (سابق)",
+    "cardPrefixes": [
+      "507677"
+    ],
+    "shebaCodes": [
+      "080"
+    ],
+    "logo": "logos/080.svg"
+  },
+  {
+    "name": "بانک ایران و ونزوئلا",
+    "cardPrefixes": [],
+    "shebaCodes": [
+      "095"
+    ],
+    "logo": "logos/095.svg"
+  }
+]

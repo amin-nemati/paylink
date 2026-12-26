@@ -1322,6 +1322,39 @@
   [data-slot="table"][data-stack] tbody > tr > td:empty {
     display: none;
   }
+  .payment-links-list[data-slot="table"][data-stack] tbody > tr > td:first-child {
+    grid-area: 3 / 1;
+  }
+  .transaction-report-list[data-slot="table"][data-stack] tbody > tr > td:first-child {
+    grid-area: 2 / 1;
+  }
+  :is(.payment-links-list, .transaction-report-list)[data-slot="table"][data-stack] tbody > tr > td:first-child {
+    font-weight: inherit;
+    font-size: inherit;
+  }
+  :is(.payment-links-list, .transaction-report-list)[data-slot="table"][data-stack] tbody > tr > td:first-child::before {
+    display: block;
+  }
+  :is(.payment-links-list, .transaction-report-list)[data-slot="table"][data-stack] tbody > tr > td:nth-child(2)::before {
+    display: none;
+  }
+  .ticket-list-table[data-stack] tbody > tr {
+    position: relative;
+    min-height: 11.25rem;
+    row-gap: 1rem;
+  }
+  .ticket-list-table[data-stack] tbody > tr > td:nth-child(3) {
+    padding-inline-end: 2.5rem !important;
+  }
+  .ticket-list-table[data-stack] tbody > tr > td:nth-child(3)::before {
+    display: none;
+  }
+  .ticket-list-table[data-slot="table"][data-stack] tbody > tr > td:last-child:has(a[href]) {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.625rem;
+    grid-column: auto;
+  }
   /* سطرِ انتخاب‌پذیر: تیک و سلولِ دوم (تیتر) در یک خانهٔ ردیفِ اول روی هم؛ تیک در شروع، تیتر با فاصله. */
   [data-slot="table"][data-stack] tbody > tr > td:first-child:has([role="checkbox"]) {
     grid-row: 1;

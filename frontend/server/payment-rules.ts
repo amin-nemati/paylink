@@ -1,6 +1,8 @@
 export type LinkState = "pending" | "paid" | "cancelled";
 export type LinkStatus = LinkState | "expired";
-export type AttemptStatus = "processing" | "success" | "failure" | "abandoned";
+export const transactionStatuses = ["success", "failure", "abandoned"] as const;
+export type TransactionStatus = (typeof transactionStatuses)[number];
+export type AttemptStatus = TransactionStatus | "processing";
 export type Scenario = "success" | "failure" | "abandon";
 
 export function normalizeDigits(input: string) {
@@ -25,7 +27,7 @@ export function attemptOutcome(
   link: LinkStatus,
   expiresAt: Date,
   now: Date,
-): Exclude<AttemptStatus, "processing"> {
+): TransactionStatus {
   if (now >= expiresAt || link !== "pending" || scenario === "abandon") return "abandoned";
   return scenario;
 }

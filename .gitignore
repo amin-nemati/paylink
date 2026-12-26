@@ -1,4 +1,5 @@
 node_modules/
+/compose.copy.yaml
 .next/
 out/
 coverage/
@@ -6,6 +7,8 @@ playwright-report/
 test-results/
 .playwright-cli/
 /frontend/.dig/snapshots/
+/frontend/.paylink-sms/
+/frontend/.paylink-email/
 .env*
 !.env.example
 *.tsbuildinfo

@@ -1,42 +1,58 @@
 import Link from "next/link";
 import { formatInteger, formatTime } from "@/app/ui/format";
-import { LinkStatusBadge } from "@/app/ui/payment-summary";
+import { linkStatuses } from "@/app/ui/payment-summary";
+import { ChevronEndIcon } from "@/components/icons";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { toFaDigits } from "@/lib/persian";
 import type { PaymentLinkRow } from "@/server/payment-links";
+
+const statusColors = { pending: "warning", paid: "success", cancelled: "destructive" } as const;
 
 export function PaymentLinkTable({ links }: { links: PaymentLinkRow[] }) {
   return (
-    <table className="table table-fixed">
-      <thead className="bg-base-200 text-neutral">
-        <tr>
-          <th scope="col" className="ps-4 sm:ps-6">عنوان</th>
-          <th scope="col" className="w-[28%] px-1 sm:w-[22%] sm:px-3">مبلغ</th>
-          <th scope="col" className="hidden w-1/4 sm:table-cell">مهلت پرداخت</th>
-          <th scope="col" className="w-[31%] px-1 sm:w-1/5 sm:px-3">وضعیت</th>
-        </tr>
-      </thead>
-      <tbody className="divide-y divide-base-300">
-        {links.map(link => (
-          <tr key={link.id}>
-            <th scope="row" className="py-3 pe-1 ps-4 sm:pe-3 sm:ps-6">
-              <Link href={`/dashboard/payment-links/${link.id}`} className="wrap-anywhere font-semibold text-secondary hover:underline">
-                {link.title}
-              </Link>
-              {link.archived_at && <span className="mt-1 block text-xs font-normal text-neutral">بایگانی‌شده</span>}
-              <time className="mt-1 block text-xs font-normal text-neutral sm:hidden" dateTime={link.expires_at.toISOString()}>
-                {formatTime(link.expires_at)}
-              </time>
-            </th>
-            <td className="px-1 sm:px-3">
-              <span className="wrap-anywhere font-medium tabular-nums">{formatInteger(link.amount_toman)}</span>{" "}
-              <span className="text-xs text-neutral">تومان</span>
-            </td>
-            <td className="hidden text-sm sm:table-cell">
-              <time dateTime={link.expires_at.toISOString()}>{formatTime(link.expires_at)}</time>
-            </td>
-            <td className="px-1 sm:px-3"><LinkStatusBadge status={link.status} /></td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <Table aria-label="فهرست لینک‌های پرداخت" className="payment-links-list" stackOnMobile layout="fixed">
+      <TableHeader className="bg-subtle dark:bg-background">
+        <TableRow>
+          <TableHead scope="col" className="h-14 text-sm md:w-20">شناسه</TableHead>
+          <TableHead scope="col" className="h-14 text-sm md:w-[32%]">عنوان</TableHead>
+          <TableHead scope="col" className="h-14 text-sm md:w-[19%]">مبلغ</TableHead>
+          <TableHead scope="col" className="h-14 text-sm md:w-[19%]">مهلت پرداخت</TableHead>
+          <TableHead scope="col" className="h-14 text-sm">وضعیت</TableHead>
+          <TableHead scope="col" className="w-14"><span className="sr-only">جزئیات</span></TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {links.map(link => {
+          const href = `/dashboard/payment-links/${link.id}`;
+          const status = link.status === "expired" ? "cancelled" : link.status;
+          return (
+            <TableRow key={link.id} className="relative hover:bg-transparent last:border-b-0 max-md:gap-y-5!">
+              <TableCell label="شناسه" className="tabular-nums">{toFaDigits(link.display_id)}</TableCell>
+              <TableCell label="" className="whitespace-normal max-md:col-span-full max-md:row-start-1 max-md:text-base md:h-16">
+                <Link href={href} className="block wrap-anywhere font-medium text-foreground max-md:pe-10">
+                  {link.title}
+                </Link>
+              </TableCell>
+              <TableCell label="مبلغ" className="wrap-anywhere whitespace-normal tabular-nums max-md:col-start-1 max-md:row-start-2">
+                {formatInteger(link.amount_toman)} تومان
+              </TableCell>
+              <TableCell label="مهلت پرداخت" className="whitespace-normal max-md:col-start-2 max-md:row-start-2">
+                <time dateTime={link.expires_at.toISOString()}>{formatTime(link.expires_at)}</time>
+              </TableCell>
+              <TableCell label="وضعیت" className="max-md:col-start-2 max-md:row-start-3">
+                <Badge variant="soft" size="lg" color={statusColors[status]}>{linkStatuses[status].label}</Badge>
+              </TableCell>
+              <TableCell align="end" label="" className="max-md:absolute! max-md:end-0 max-md:top-2.5">
+                <Button asChild size="icon-sm" variant="ghost">
+                  <Link href={href} aria-label={`جزئیات ${link.title}`}><ChevronEndIcon aria-hidden /></Link>
+                </Button>
+              </TableCell>
+            </TableRow>
+          );
+        })}
+      </TableBody>
+    </Table>
   );
 }

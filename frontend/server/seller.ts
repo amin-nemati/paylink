@@ -8,7 +8,7 @@ export type Seller = {
   businessId: string;
   ownerId: string;
   name: string;
-  email: string;
+  phoneNumber: string | null;
   displayName: string;
   defaultExpiryHours: number;
 };
@@ -32,7 +32,7 @@ export async function getSeller(headers: Headers): Promise<Seller | null> {
     businessId: business.id,
     ownerId: session.user.id,
     name: session.user.name,
-    email: session.user.email,
+    phoneNumber: session.user.phoneNumber ?? null,
     displayName: business.display_name,
     defaultExpiryHours: business.default_expiry_hours,
   };

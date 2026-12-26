@@ -632,6 +632,16 @@ export function ArrowUpIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+/** دیگچه، arrow-right در سبک Linear. */
+export function ArrowRightIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <LineIcon strokeWidth={1.5} {...props}>
+      <path d="M14.4302 5.92969L20.5002 11.9997L14.4302 18.0697" />
+      <path d="M3.5 12H20.33" />
+    </LineIcon>
+  )
+}
+
 /** گیرهٔ پیوست. */
 export function PaperclipIcon(props: SVGProps<SVGSVGElement>) {
   return (

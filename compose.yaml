@@ -1,12 +1,15 @@
+name: paylinkcopy
+
 services:
   db:
     image: postgres:18
+    container_name: paylinkcopy
     environment:
       POSTGRES_USER: paylink
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in frontend/.env.local}
       POSTGRES_DB: paylink
     ports:
-      - "127.0.0.1:5433:5432"
+      - "127.0.0.1:5434:5432"
     volumes:
       - paylink_pgdata:/var/lib/postgresql
       - ./frontend/db/init-test.sql:/docker-entrypoint-initdb.d/10-test.sql:ro

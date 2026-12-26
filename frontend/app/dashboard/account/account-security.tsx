@@ -1,7 +1,11 @@
 "use client";
 
-import { CircleCheck, LogOut } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@/lib/password-policy";
 
@@ -13,10 +17,10 @@ const passwordFields = [
 type PasswordErrors = Partial<Record<(typeof passwordFields)[number]["name"] | "form", string>>;
 
 export function AccountSecurity() {
-  const [pending, setPending] = useState<"password" | "logout" | null>(null);
+  const [pending, setPending] = useState(false);
+  const [canSubmit, setCanSubmit] = useState(false);
   const [errors, setErrors] = useState<PasswordErrors>({});
   const [changed, setChanged] = useState(false);
-  const [logoutError, setLogoutError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const lengthHint = `حداقل ${MIN_PASSWORD_LENGTH.toLocaleString("fa-IR")} نویسه وارد کنید.`;
 
@@ -42,7 +46,7 @@ export function AccountSecurity() {
     setErrors(issues);
     if (Object.keys(issues).length) return;
 
-    setPending("password");
+    setPending(true);
     try {
       const { error } = await authClient.changePassword({
         currentPassword: current,
@@ -57,50 +61,38 @@ export function AccountSecurity() {
         setErrors({ form: "رمز عبور تغییر نکرد. دوباره تلاش کنید." });
       } else {
         form.reset();
+        setCanSubmit(false);
         setChanged(true);
       }
     } catch {
       setErrors({ form: "رمز عبور تغییر نکرد. دوباره تلاش کنید." });
     } finally {
-      setPending(null);
+      setPending(false);
     }
-  }
-
-  async function logout() {
-    if (pending) return;
-    setPending("logout");
-    setLogoutError("");
-    try {
-      const { error } = await authClient.signOut();
-      if (!error) {
-        window.location.replace("/login");
-        return;
-      }
-    } catch {
-      // The session may still be active, so keep the user on the account page.
-    }
-    setLogoutError("خروج از حساب انجام نشد. دوباره تلاش کنید.");
-    setPending(null);
   }
 
   return (
-    <div className="space-y-5">
-      <section aria-labelledby="change-password-title" className="card gap-4 border border-base-300 bg-base-100 p-4 sm:p-6">
-        <h2 id="change-password-title" className="text-lg font-bold">تغییر رمز عبور</h2>
-        <form ref={formRef} method="post" onSubmit={changePassword} onChange={() => setChanged(false)} noValidate className="grid gap-4">
+    <section aria-labelledby="change-password-title">
+      <Card className="gap-6 border-input px-4 pt-5 pb-4 shadow-none sm:gap-9 sm:px-6 sm:pt-6">
+        <h2 id="change-password-title" className="text-base font-semibold">تغییر رمز عبور</h2>
+        <form ref={formRef} method="post" onSubmit={changePassword} onChange={event => {
+          const data = new FormData(event.currentTarget);
+          setCanSubmit(passwordFields.every(({ name }) => Boolean(data.get(name))));
+          setChanged(false);
+        }} noValidate className="grid gap-4">
           {passwordFields.map(({ name, label, autoComplete }) => {
             const id = `password-${name}`;
             const error = errors[name];
             const descriptions = [error && `${id}-error`, name === "next" && "password-length"].filter(Boolean).join(" ");
             return (
-              <div key={name}>
-                <label htmlFor={id} className="mb-2 block text-sm font-semibold">{label}</label>
-                <input id={id} name={name} type="password" autoComplete={autoComplete} required
-                  readOnly={pending !== null} maxLength={MAX_PASSWORD_LENGTH}
+              <div key={name} className="grid gap-2">
+                <Label htmlFor={id} className="font-normal">{label}</Label>
+                <Input id={id} name={name} type="password" autoComplete={autoComplete} required
+                  dir="ltr" readOnly={pending} maxLength={MAX_PASSWORD_LENGTH}
                   aria-invalid={Boolean(error)} aria-describedby={descriptions || undefined}
-                  className={`input w-full ${error ? "input-error border-error-content" : "border-neutral/65"}`} />
-                {error && <p role="alert" id={`${id}-error`} className="mt-2 text-sm text-error-content">{error}</p>}
-                {name === "next" && <p id="password-length" className="mt-2 text-xs text-neutral">{lengthHint}</p>}
+                  className="h-10 border-input shadow-none" />
+                {error && <p role="alert" id={`${id}-error`} className="text-sm text-destructive">{error}</p>}
+                {name === "next" && <p id="password-length" className="sr-only">{lengthHint}</p>}
               </div>
             );
           })}
@@ -110,22 +102,12 @@ export function AccountSecurity() {
               <CircleCheck size={18} aria-hidden="true" /> رمز عبور تغییر کرد و دیگر نشست‌ها پایان یافتند.
             </p>
           )}
-          <button type="submit" className="btn btn-secondary justify-self-start" disabled={pending !== null}>
-            {pending === "password" && <span className="loading loading-spinner loading-xs" aria-hidden="true" />}
-            تغییر رمز عبور
-          </button>
+          <Button type="submit" disabled={!canSubmit} loading={pending}
+            className="mt-4 h-11 min-w-28 justify-self-end disabled:bg-[#B1B1B7] disabled:text-white dark:disabled:bg-muted dark:disabled:text-muted-foreground">
+            ذخیره تغییرات
+          </Button>
         </form>
-      </section>
-      <section aria-label="خروج از حساب کاربری" className="card gap-3 border border-base-300 bg-base-100 p-4 sm:p-6">
-        {logoutError && <p role="alert" className="alert alert-error text-sm">{logoutError}</p>}
-        <button type="button" onClick={logout} disabled={pending !== null}
-          className="btn btn-outline w-fit border-error-content text-error-content hover:bg-error">
-          {pending === "logout"
-            ? <span className="loading loading-spinner loading-xs" aria-hidden="true" />
-            : <LogOut size={17} aria-hidden="true" />}
-          خروج از حساب
-        </button>
-      </section>
-    </div>
+      </Card>
+    </section>
   );
 }

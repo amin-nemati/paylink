@@ -67,7 +67,7 @@ const buttonVariants = cva(
         default:
           "[--btn:var(--color-foreground)] [--btn-foreground:var(--color-background)] [--btn-subtle:var(--color-muted)] [--btn-subtle-foreground:var(--color-foreground)]",
         primary:
-          "[--btn:var(--color-primary)] [--btn-foreground:var(--color-primary-foreground)] [--btn-subtle:var(--color-primary-subtle)] [--btn-subtle-foreground:var(--color-primary-subtle-foreground)]",
+          "[--btn:var(--color-primary)] [--btn-text:var(--dashboard-action-text,var(--color-primary))] [--btn-foreground:var(--color-primary-foreground)] [--btn-subtle:var(--color-primary-subtle)] [--btn-subtle-foreground:var(--color-primary-subtle-foreground)]",
         success:
           "[--btn:var(--color-success)] [--btn-foreground:var(--color-success-foreground)] [--btn-subtle:var(--color-success-subtle)] [--btn-subtle-foreground:var(--color-success-subtle-foreground)]",
         warning:
@@ -158,7 +158,7 @@ const buttonVariants = cva(
       {
         variant: "link",
         color: "default",
-        class: "text-primary",
+        class: "text-[color:var(--dashboard-action-text,var(--color-primary))]",
       },
       // در دکمهٔ فقط‌آیکونی جا برای اسپینر و آیکون با هم نیست.
       {

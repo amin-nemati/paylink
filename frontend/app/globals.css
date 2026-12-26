@@ -13,16 +13,16 @@
   --color-base-200: #f4f6f8;
   --color-base-300: #e3e7eb;
   --color-base-content: #172438;
-  --color-primary: #447aee;
-  --color-primary-content: #0a1324;
+  --color-primary: var(--brand-700);
+  --color-primary-content: #ffffff;
   --color-secondary: #2454b8;
   --color-secondary-content: #ffffff;
   --color-accent: #2454b8;
   --color-accent-content: #ffffff;
   --color-neutral: #475569;
   --color-neutral-content: #ffffff;
-  --color-info: #dbeafe;
-  --color-info-content: #1e3a8a;
+  --color-info: #2454b8;
+  --color-info-content: #ffffff;
   --color-success: #dcfce7;
   --color-success-content: #14532d;
   --color-warning: #fef3c7;
@@ -46,6 +46,21 @@
   font-display: swap;
 }
 
+html[data-theme="paylink"].dark {
+  color-scheme: dark;
+  --color-base-100: var(--card);
+  --color-base-200: var(--muted);
+  --color-base-300: var(--border);
+  --color-base-content: var(--foreground);
+  --color-neutral: var(--muted-foreground);
+  --color-neutral-content: var(--background);
+}
+
+.dark body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
 @theme {
   --font-sans: "Vazirmatn Variable", Tahoma, sans-serif;
 }
@@ -62,5 +77,88 @@
 }
 
 header.bg-primary :focus-visible {
-  outline-color: var(--color-primary-content);
+  outline-color: white;
+}
+
+/* Dashboard dialogs and menus may be portaled directly into body. */
+body:has(.dashboard-surface) {
+  --ring: var(--muted-foreground);
+  --sidebar-ring: var(--muted-foreground);
+}
+
+body:has(.dashboard-surface) :focus-visible {
+  outline-color: var(--foreground);
+}
+
+/* Wrapped inputs show focus on the outer control. Standalone fields keep a neutral outline. */
+body:has(.dashboard-surface) :is(input:not([type="hidden"]), textarea, select, [role="combobox"]):focus-visible {
+  outline: 1px solid var(--foreground);
+  outline-offset: -1px;
+}
+
+body:has(.dashboard-surface) [data-slot="input-root"] input[data-slot="input"]:focus-visible,
+.auth-page input[data-slot="input"]:focus-visible {
+  outline: none;
+}
+
+.auth-page input[data-slot="input"] {
+  text-align: right;
+}
+
+/* Dashboard sheets and menus can render in portals under body. */
+body:has(.dashboard-surface) a,
+.auth-page a {
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dropdown-chevron {
+    transition: rotate 180ms ease-in-out;
+  }
+}
+
+[aria-expanded="true"] > .dropdown-chevron {
+  rotate: 180deg;
+}
+
+@supports selector(select:open) {
+  .dashboard-native-select > select {
+    appearance: none;
+    padding-inline-end: 2rem;
+  }
+
+  .dashboard-native-select > .dropdown-chevron {
+    display: block;
+  }
+
+  .dashboard-native-select > select:open + .dropdown-chevron {
+    rotate: 180deg;
+  }
+}
+
+@media print {
+  body:has(.settlement-receipt) * {
+    visibility: hidden;
+  }
+
+  body:has(.settlement-receipt) .settlement-receipt,
+  body:has(.settlement-receipt) .settlement-receipt * {
+    visibility: visible;
+  }
+
+  body:has(.settlement-receipt) .settlement-receipt {
+    position: absolute;
+    inset: 0 0 auto;
+    color: #172438;
+    background: white;
+    --muted-foreground: #475569;
+  }
+
+  .settlement-receipt img[src$="-light.svg"] {
+    display: block;
+  }
+
+  .settlement-receipt img[src$="-dark.svg"] {
+    display: none;
+  }
 }

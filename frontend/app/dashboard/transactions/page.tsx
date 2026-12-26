@@ -1,81 +1,83 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ListChecks, Search } from "lucide-react";
-import { listSellerAttempts } from "@/server/payment-attempts";
-import type { AttemptStatus } from "@/server/payment-rules";
-import { parsePersianDate } from "@/server/transaction-date";
+import { formatInteger } from "@/app/ui/format";
+import { WalletIcon } from "@/components/icons";
+import { Link as TextLink } from "@/components/ui/link";
+import { StatTile, StatTileIcon, StatTileLabel, StatTileUnit, StatTileValue } from "@/components/ui/stat-tile";
+import { dashboardPresets, dashboardRange, shiftDashboardDay } from "@/server/dashboard-range";
+import { listTransactionReport } from "@/server/transaction-report";
+import { readTransactionFilters, transactionBounds } from "@/server/transaction-report-filters";
 import { requireDashboardSeller } from "../session";
-import { attemptLabels, TransactionTable } from "../transaction-table";
+import { RecentTransactions } from "../recent-transactions";
+import { attemptLabels } from "../transaction-table";
+import { TransactionDateFilter } from "./transaction-date-filter";
 
-export const metadata: Metadata = { title: "تراکنش‌ها | پی‌لینک" };
+const cardTones = [
+  ["success", "success"],
+  ["failure", "destructive"],
+  ["abandoned", "primary"],
+] as const;
 
-function DateField({ name, label, value, error }: {
-  name: "from" | "to"; label: string; value: string; error?: string;
-}) {
-  const id = `transaction-${name}`;
-  return (
-    <div className="grid min-w-0 content-start gap-2 text-sm">
-      <label htmlFor={id} className="font-semibold">{label}</label>
-      <input id={id} name={name} type="text" dir="ltr" defaultValue={value} placeholder="۱۴۰۵/۰۹/۰۹"
-        className={`input w-full text-right ${error ? "input-error border-error-content" : "border-neutral/65"}`}
-        aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error date-hint` : "date-hint"} />
-      {error && <p id={`${id}-error`} role="alert" className="text-sm text-error-content">{error}</p>}
-    </div>
-  );
+export async function generateMetadata({ searchParams }: PageProps<"/dashboard/transactions">): Promise<Metadata> {
+  return { title: (await searchParams).view === "refunds" ? "استردادها | پی‌لینک" : "تراکنش‌ها | پی‌لینک" };
 }
 
 export default async function Transactions({ searchParams }: PageProps<"/dashboard/transactions">) {
   const [seller, search] = await Promise.all([requireDashboardSeller(), searchParams]);
-  const fromValue = typeof search.from === "string" ? search.from : "";
-  const toValue = typeof search.to === "string" ? search.to : "";
-  const status = typeof search.status === "string" && Object.hasOwn(attemptLabels, search.status)
-    ? search.status as AttemptStatus : undefined;
-  const from = parsePersianDate(fromValue);
-  const to = parsePersianDate(toValue);
-  const dateError = "تاریخ شمسی معتبر وارد کنید.";
-  const fromError = fromValue.trim() && !from ? dateError : undefined;
-  const toError = toValue.trim() && !to ? dateError :
-    from && to && from > to ? "تاریخ پایان باید هم‌زمان یا بعد از تاریخ شروع باشد." : undefined;
-  const invalid = Boolean(fromError || toError);
-  const attempts = invalid ? [] : await listSellerAttempts(seller, { status, from, to });
-  const hasFilters = Boolean(status || from || to);
-  const filteredEmpty = !invalid && !attempts.length && hasFilters
-    && (await listSellerAttempts(seller, { limit: 1 })).length > 0;
+  const filters = readTransactionFilters(search);
+  const today = dashboardRange();
+  const bounds = transactionBounds(filters, today.today);
+  const { attempts, ...report } = await listTransactionReport(seller, filters, bounds);
+  const refunds = filters.view === "refunds";
+  const { from, to } = bounds;
+  const preset = to === today.today
+    ? dashboardPresets.find(([, , days]) => from === shiftDashboardDay(today.today, 1 - days))
+    : undefined;
+  const range = {
+    ...today,
+    key: preset?.[0] ?? (from && to && from <= to ? "custom" : filters.from || filters.to ? "partial" : "all"),
+    label: preset?.[1] ?? (filters.from || filters.to ? "بازهٔ انتخابی" : "از ابتدا"),
+    from: from ?? today.from,
+    to: to ?? today.to,
+  };
 
   return (
-    <>
-      <h1 className="mb-6 text-2xl font-extrabold lg:mb-8 lg:text-3xl">تراکنش‌ها</h1>
-      <section aria-label="فهرست تراکنش‌ها" className="card overflow-hidden border border-base-300 bg-base-100">
-        <form method="get" action="/dashboard/transactions"
-          className="grid gap-3 border-b border-base-300 p-4 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
-          <div className="grid gap-2 self-start text-sm font-semibold">
-            <label htmlFor="transaction-status">وضعیت</label>
-            <select id="transaction-status" name="status" defaultValue={status ?? ""}
-              className="select w-full border-neutral/65 font-normal">
-              <option value="">همهٔ وضعیت‌ها</option>
-              {Object.entries(attemptLabels).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
-            </select>
-          </div>
-          <DateField name="from" label="از تاریخ (شمسی)" value={fromValue} error={fromError} />
-          <DateField name="to" label="تا تاریخ (شمسی)" value={toValue} error={toError} />
-          <button type="submit" className="btn btn-secondary self-start xl:mt-7">
-            <Search size={16} aria-hidden="true" /> اعمال فیلتر
-          </button>
-          <p id="date-hint" className="text-xs leading-relaxed text-neutral sm:col-span-2 xl:col-span-4">
-            بازه بر اساس زمان شروع تراکنش به وقت تهران است و روز پایان را هم شامل می‌شود.
-          </p>
-        </form>
-        {attempts.length > 0 && <TransactionTable attempts={attempts} />}
-        {!invalid && attempts.length === 0 && (
-          <div className="grid justify-items-center gap-3 px-4 py-12 text-center">
-            <ListChecks size={24} className="text-neutral" aria-hidden="true" />
-            <p className="text-sm text-neutral">
-              {filteredEmpty ? "نتیجه‌ای با این فیلتر پیدا نشد." : "هنوز تراکنشی ثبت نشده است."}
-            </p>
-            {hasFilters && <Link href="/dashboard/transactions" className="link link-secondary text-sm">پاک کردن فیلترها</Link>}
-          </div>
-        )}
-      </section>
-    </>
+    <div className="flex flex-col gap-4">
+      <header className="flex items-center justify-between gap-2">
+        <nav aria-label="مسیر صفحه" className="text-sm">
+          <ol className="flex items-center gap-2">
+            <li><TextLink asChild size="sm" className="[--link:var(--muted-foreground)]"><Link href="/dashboard">خانه</Link></TextLink></li>
+            <li aria-hidden="true" className="text-muted-foreground">/</li>
+            <li aria-current="page">{refunds ? "استردادها" : "تراکنش‌ها"}</li>
+          </ol>
+        </nav>
+        <TransactionDateFilter filters={filters} range={range} />
+      </header>
+      {refunds ? (
+        <section aria-label="خلاصه نتایج" className="flex flex-wrap gap-x-6 gap-y-2 rounded-xl border border-border bg-card p-4 text-sm">
+          <p>{formatInteger(String(report.total))} استرداد</p>
+          <p>مبلغ استردادهای موفق آزمایشی: {formatInteger(report.successfulTotal)} تومان</p>
+        </section>
+      ) : (
+        <section aria-label="مجموع مبالغ تراکنش‌ها" className="grid gap-2 sm:grid-cols-3">
+          {cardTones.map(([status, tone]) => (
+            <StatTile key={status} variant="bordered" className="min-w-0 gap-3 rounded-xl border-sidebar-border bg-card p-4">
+              <div className="flex items-center gap-3">
+                <StatTileIcon tone={tone} className={status === "abandoned" ? "size-9 bg-muted text-foreground" : "size-9"}>
+                  <WalletIcon aria-hidden />
+                </StatTileIcon>
+                <StatTileLabel className="text-sm">مجموع تراکنش‌های {attemptLabels[status].label}</StatTileLabel>
+              </div>
+              <StatTileValue className="wrap-anywhere text-xl sm:text-2xl">
+                <span>{formatInteger(report.byStatus[status]?.amount ?? "0")}</span>
+                <StatTileUnit className="font-normal text-foreground">تومان</StatTileUnit>
+              </StatTileValue>
+              <span className="text-xs text-muted-foreground">{range.label}</span>
+            </StatTile>
+          ))}
+        </section>
+      )}
+      <RecentTransactions key={filters.view} attempts={attempts} report={{ ...report, filters }} />
+    </div>
   );
 }

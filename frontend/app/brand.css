@@ -22,20 +22,21 @@
   --brand-300: oklch(83.2% 0.081 263.2);
   --brand-400: oklch(74.1% 0.127 263.2);
   --brand-500: oklch(66.8% 0.164 263.2);
-  --brand-600: oklch(60.4% 0.184 263.2);
+  --brand-600: #447aee;
   --brand-700: oklch(53.0% 0.170 263.2);
   --brand-800: oklch(44.8% 0.136 263.2);
   --brand-900: oklch(39.2% 0.101 263.2);
   --brand-950: oklch(26.0% 0.063 263.2);
 }
 .dark {
-  --primary-foreground: var(--dig-black);
+  --primary: var(--brand-700);
+  --primary-foreground: #ffffff;
 }
 /* dig:brand-ramp-end */
 
 :root {
-  --primary: #447aee;
-  --primary-foreground: #0a1324;
+  --primary: var(--brand-700);
+  --primary-foreground: #ffffff;
   --font-anchor: "Vazirmatn Variable", Tahoma, sans-serif;
 }
 

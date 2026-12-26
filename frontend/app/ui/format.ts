@@ -1,3 +1,5 @@
+import { toFaDigits } from "@/lib/persian";
+
 const number = new Intl.NumberFormat("fa-IR");
 const dateTime = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
   timeZone: "Asia/Tehran",
@@ -14,4 +16,8 @@ export function formatInteger(value: string) {
 
 export function formatTime(value: Date) {
   return dateTime.format(value);
+}
+
+export function formatMobileNumber(value: string) {
+  return toFaDigits(`0${value.slice(3)}`);
 }

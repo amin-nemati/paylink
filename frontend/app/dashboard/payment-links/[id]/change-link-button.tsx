@@ -1,10 +1,11 @@
 "use client";
 
 import { useActionState, useId, useRef } from "react";
+import type { LinkChange } from "@/server/payment-links";
 import { confirmPaymentLinkChange } from "../actions";
 
 export function ChangeLinkButton({ id, kind, title, description }: {
-  id: string; kind: "cancel" | "archive"; title: string; description: string;
+  id: string; kind: LinkChange; title: string; description: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
@@ -12,7 +13,7 @@ export function ChangeLinkButton({ id, kind, title, description }: {
 
   return (
     <>
-      <button type="button" className={`btn btn-outline ${kind === "cancel" ? "border-error-content text-error-content hover:bg-error" : ""}`}
+      <button type="button" className={`btn btn-outline ${kind === "cancel" ? "h-10 border border-[#B81919] text-[#B81919] shadow-none hover:bg-destructive-subtle dark:text-destructive" : ""}`}
         onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
         {title}
       </button>
@@ -27,7 +28,7 @@ export function ChangeLinkButton({ id, kind, title, description }: {
             </form>
             <form action={action}>
               <button type="submit" className="btn btn-secondary" disabled={pending}>
-                {pending ? "در حال ذخیره…" : "تأیید"}
+                {pending ? "در حال ذخیره…" : "تایید"}
               </button>
             </form>
           </div>
