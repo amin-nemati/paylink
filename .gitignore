@@ -15,3 +15,9 @@ test-results/
 next-env.d.ts
 npm-debug.log*
 frontend/public/fonts/iransansx/
+
+# Local project reports
+/PAYLINK-RELEASE-REPORT.md
+/PROJECT_HANDOFF.md
+/PAYLINK-DASHBOARD-BASELINE.md
+/design-qa.md
